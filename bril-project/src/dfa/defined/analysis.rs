@@ -14,7 +14,7 @@ impl DefinedVariablesAnalysis {
         Self
     }
 
-    const fn get_variable(instr: &Instruction) -> Option<&str> {
+    const fn get_var_destination(instr: &Instruction) -> Option<&str> {
         match instr {
             Instruction::Constant { dest, .. } | Instruction::Value { dest, .. } => {
                 Some(dest.as_str())
@@ -35,7 +35,7 @@ impl DataFlowAnalysisTrait<Forward> for DefinedVariablesAnalysis {
         let mut output = input.clone();
 
         for instruction in block.get_instrs() {
-            if let Some(variable) = Self::get_variable(instruction) {
+            if let Some(variable) = Self::get_var_destination(instruction) {
                 output.variables.insert(Variable {
                     variable: variable.to_string(),
                 });

@@ -14,7 +14,7 @@ impl LiveVariablesAnalysis {
         Self
     }
 
-    const fn get_var_definition(instr: &Instruction) -> Option<&str> {
+    const fn get_var_destination(instr: &Instruction) -> Option<&str> {
         match instr {
             Instruction::Constant { dest, .. } | Instruction::Value { dest, .. } => {
                 Some(dest.as_str())
@@ -42,7 +42,7 @@ impl DataFlowAnalysisTrait<Backward> for LiveVariablesAnalysis {
         let mut input = output.clone();
 
         for instruction in block.get_instrs().iter().rev() {
-            if let Some(variable) = Self::get_var_definition(instruction) {
+            if let Some(variable) = Self::get_var_destination(instruction) {
                 input.variables.swap_remove(variable);
             }
 

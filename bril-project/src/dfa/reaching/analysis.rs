@@ -14,7 +14,7 @@ impl ReachingDefinitionsAnalysis {
         Self
     }
 
-    const fn defined_variable(instr: &Instruction) -> Option<&str> {
+    const fn get_var_destination(instr: &Instruction) -> Option<&str> {
         match instr {
             Instruction::Constant { dest, .. } | Instruction::Value { dest, .. } => {
                 Some(dest.as_str())
@@ -35,7 +35,7 @@ impl DataFlowAnalysisTrait<Forward> for ReachingDefinitionsAnalysis {
         let mut output = input.clone();
 
         for (index, instruction) in block.get_instrs().iter().enumerate() {
-            let Some(variable) = Self::defined_variable(instruction) else {
+            let Some(variable) = Self::get_var_destination(instruction) else {
                 continue;
             };
 
