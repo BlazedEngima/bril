@@ -14,10 +14,10 @@ pub enum ConstantValue {
 impl Display for ConstantValue {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         match self {
-            ConstantValue::Int(v) => write!(f, "{v}"),
-            ConstantValue::Bool(v) => write!(f, "{v}"),
-            ConstantValue::Float(v) => write!(f, "{}", f64::from_bits(*v)),
-            ConstantValue::Char(v) => write!(f, "'{v}'"),
+            Self::Int(v) => write!(f, "{v}"),
+            Self::Bool(v) => write!(f, "{v}"),
+            Self::Float(v) => write!(f, "{}", f64::from_bits(*v)),
+            Self::Char(v) => write!(f, "'{v}'"),
         }
     }
 }
