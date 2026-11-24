@@ -1,3 +1,5 @@
+use std::fmt::{Debug, Display, Formatter, Result};
+
 use bril_rs::Type;
 
 // TODO: add support for float, pointer, and any types
@@ -7,6 +9,17 @@ pub enum ConstantValue {
     Bool(bool),
     Float(u64),
     Char(char),
+}
+
+impl Display for ConstantValue {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
+        match self {
+            ConstantValue::Int(v) => write!(f, "{v}"),
+            ConstantValue::Bool(v) => write!(f, "{v}"),
+            ConstantValue::Float(v) => write!(f, "{}", f64::from_bits(*v)),
+            ConstantValue::Char(v) => write!(f, "'{v}'"),
+        }
+    }
 }
 
 pub trait ConstantType: Sized + Copy {
