@@ -7,7 +7,13 @@ use crate::types::{BasicBlock, BlockId, DataFlowResult};
 
 /// Used to define a type as an element of a data flow analysis
 /// Is usually encapsulated within a [`DataFlowDomain`]
+/// e.g. Definition in reaching definitions
 pub trait DataFlowElement: Hash + Eq + PartialEq + Display + Debug + Default {}
+
+/// Used to define a value associated with an element of a data flow analysis
+/// Is usually encapsulated within a [`DataFlowDomain`]
+/// e.g. LatticeValue in constant propagation
+pub trait DataFlowValue: Clone + Eq + PartialEq + Display + Debug + Default {}
 
 pub trait DataFlowDirection {
     /// The source of information for the current block
