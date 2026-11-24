@@ -12,7 +12,7 @@ pub trait DataFlowElement: Hash + Eq + PartialEq + Display + Debug + Default {}
 
 /// Used to define a value associated with an element of a data flow analysis
 /// Is usually encapsulated within a [`DataFlowDomain`]
-/// e.g. LatticeValue in constant propagation
+/// e.g. [`LatticeValue`] in constant propagation
 pub trait DataFlowValue: Clone + Eq + PartialEq + Display + Debug + Default {}
 
 pub trait DataFlowDirection {
