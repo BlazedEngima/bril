@@ -6,7 +6,8 @@ use std::{
 
 use argh::FromArgs;
 use bril_compiler::{
-    cfg::construct_cfg, lvn::LocalValueNumbering, parser::Modules, tdce::DeadCodeElimination,
+    ir::CFGBuilder, parser::Modules, transformations::DeadCodeElimination,
+    transformations::LocalValueNumbering,
 };
 use bril_rs::{Program, load_program_from_read};
 use snafu::{ResultExt, Whatever};
@@ -44,7 +45,7 @@ fn main() -> Result<(), Whatever> {
     };
 
     let program = load_program_from_read(reader);
-    let mut cfg = construct_cfg(program);
+    let mut cfg = CFGBuilder::run(program);
 
     // For testing purposes
     if opts.modules.dump_cfg {

@@ -1,6 +1,5 @@
-pub mod cfg;
-pub mod dfa;
-pub mod lvn;
+pub mod analyses;
+pub mod common;
+pub mod ir;
 pub mod parser;
-pub mod tdce;
-pub mod types;
+pub mod transformations;
