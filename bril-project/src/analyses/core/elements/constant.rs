@@ -1,16 +1,16 @@
 use std::fmt::{Debug, Display, Formatter, Result};
 
-use crate::{analyses::core::DataFlowValue, common::types::ConstantType};
+use crate::{analyses::core::DataFlowValue, common::types::ConstantValue};
 
 #[derive(Debug, Default, Clone, Hash, PartialEq, Eq)]
-pub enum LatticeValue {
+pub enum ConstantState {
     #[default]
     Undefined,
-    Constant(ConstantType),
+    Constant(ConstantValue),
     Overdefined,
 }
 
-impl Display for LatticeValue {
+impl Display for ConstantState {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         match self {
             Self::Undefined | Self::Overdefined => write!(f, "?"),
@@ -19,9 +19,9 @@ impl Display for LatticeValue {
     }
 }
 
-impl DataFlowValue for LatticeValue {}
+impl DataFlowValue for ConstantState {}
 
-impl LatticeValue {
+impl ConstantState {
     #[must_use]
     pub fn merge(&self, other: &Self) -> Self {
         match (self, other) {

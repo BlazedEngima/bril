@@ -8,6 +8,12 @@ pub struct ConstantValue {
     pub value: ConstantType,
 }
 
+impl Display for ConstantValue {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result {
+        write!(f, "{}", self.value)
+    }
+}
+
 impl ConstantValue {
     #[must_use]
     pub fn ty(&self) -> Type {
@@ -24,6 +30,10 @@ pub enum ConstantType {
     Char(char),
 }
 
+pub trait ExtractConstant: Sized + Copy {
+    fn extract(value: &ConstantType) -> Option<Self>;
+}
+
 impl Display for ConstantType {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         match self {
@@ -33,10 +43,6 @@ impl Display for ConstantType {
             Self::Char(v) => write!(f, "'{v}'"),
         }
     }
-}
-
-pub trait ExtractConstant: Sized + Copy {
-    fn extract(value: &ConstantType) -> Option<Self>;
 }
 
 impl ExtractConstant for i64 {
