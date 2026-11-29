@@ -1,8 +1,7 @@
 use std::str::FromStr;
 
-use crate::dfa::{
-    DFAPass, defined::analysis::DefinedVariablesAnalysis, live::analysis::LiveVariablesAnalysis,
-    reaching::analysis::ReachingDefinitionsAnalysis,
+use crate::analyses::{
+    DFAPass, DefinedVariablesAnalysis, LiveVariablesAnalysis, ReachingDefinitionsAnalysis,
 };
 
 #[derive(Debug, Default)]
