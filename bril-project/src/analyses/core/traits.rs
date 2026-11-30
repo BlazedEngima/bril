@@ -11,11 +11,11 @@ use crate::{
 /// Used to define a type as an element of a data flow analysis
 /// Is usually encapsulated within a [`DataFlowDomain`]
 /// e.g. Definition in reaching definitions
-pub trait DataFlowElement: Hash + Eq + PartialEq + Display + Debug {}
+pub trait DataFlowElement: Hash + Eq + PartialEq + Display + Debug + Default {}
 
 /// Used to define a value associated with an element of a data flow analysis
 /// Is usually encapsulated within a [`DataFlowDomain`]
-/// e.g. [`LatticeValue`] in constant propagation
+/// e.g. [`ConstantState`] in constant propagation
 pub trait DataFlowValue: Clone + Eq + PartialEq + Display + Debug + Default {}
 
 pub trait DataFlowDirection {
@@ -57,7 +57,7 @@ pub trait DataFlowDirection {
 
 /// Defines the domain in which the data flow analysis operates
 /// Is usually a container struct that stores [`DataFlowElement`]s
-pub trait DataFlowDomain: Eq + Clone + PartialEq + Display + Debug {
+pub trait DataFlowDomain: Eq + Clone + PartialEq + Display + Debug + Default {
     fn merge(&mut self, other: &Self);
 }
 
