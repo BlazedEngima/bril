@@ -16,7 +16,7 @@ impl Display for ConstantValue {
 
 impl ConstantValue {
     #[must_use]
-    pub fn ty(&self) -> Type {
+    pub const fn ty(&self) -> Type {
         self.value.ty()
     }
 }
