@@ -6,7 +6,7 @@ use std::{
 use crate::analyses::core::DataFlowElement;
 
 #[repr(transparent)]
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Ord, PartialOrd)]
 pub struct Variable {
     pub variable: String,
 }
