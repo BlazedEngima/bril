@@ -1,0 +1,12 @@
+BB0:
+  in:  ∅
+  out: ∅
+header:
+  in:  ∅
+  out: gt(i, zero)
+body:
+  in:  ∅
+  out: ∅
+end:
+  in:  ∅
+  out: ∅

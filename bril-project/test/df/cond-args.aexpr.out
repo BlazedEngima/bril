@@ -1,0 +1,12 @@
+BB0:
+  in:  ∅
+  out: ∅
+left:
+  in:  ∅
+  out: ∅
+right:
+  in:  ∅
+  out: ∅
+end:
+  in:  ∅
+  out: sub(a, c)

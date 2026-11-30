@@ -13,3 +13,7 @@ output."live.out" = "-"
 [envs.cprop]
 command = "bril2json < {filename} | cargo run --release -- -m cprop"
 output."cprop.out" = "-"
+
+[envs.aexpr]
+command = "bril2json < {filename} | cargo run --release -- -m aexpr"
+output."aexpr.out" = "-"
