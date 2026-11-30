@@ -13,8 +13,6 @@ impl DataFlowElement for Definition {}
 
 impl Display for Definition {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.variable)?;
-
-        Ok(())
+        write!(f, "{}", self.variable)
     }
 }

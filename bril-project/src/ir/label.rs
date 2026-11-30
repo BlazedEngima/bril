@@ -14,15 +14,13 @@ pub struct Label {
 
 impl Display for Label {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.name)?;
-        Ok(())
+        write!(f, "{}", self.name)
     }
 }
 
 impl Debug for Label {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.name)?;
-        Ok(())
+        write!(f, "{}", self.name)
     }
 }
 

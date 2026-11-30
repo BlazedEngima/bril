@@ -171,8 +171,6 @@ impl Display for BasicBlock {
                 write!(f, ", {id}")?;
             }
         }
-        writeln!(f, "]")?;
-
-        Ok(())
+        writeln!(f, "]")
     }
 }

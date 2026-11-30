@@ -15,7 +15,6 @@ impl DataFlowDomain for ReachingDefinitions {
 
 impl Display for ReachingDefinitions {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.definitions)?;
-        Ok(())
+        write!(f, "{}", self.definitions)
     }
 }
