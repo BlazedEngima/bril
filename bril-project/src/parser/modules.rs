@@ -1,8 +1,8 @@
 use std::str::FromStr;
 
 use crate::analyses::{
-    ConstantPropagationAnalysis, DFAPass, DefinedVariablesAnalysis, LiveVariablesAnalysis,
-    ReachingDefinitionsAnalysis,
+    AvailableExpressionsAnalysis, ConstantPropagationAnalysis, DFAPass, DefinedVariablesAnalysis,
+    LiveVariablesAnalysis, ReachingDefinitionsAnalysis,
 };
 
 #[derive(Debug, Default)]
@@ -77,6 +77,16 @@ impl FromStr for Modules {
 
                     modules.dfa = Some(DFAPass::ConstantPropagation(
                         ConstantPropagationAnalysis::new(),
+                    ));
+                }
+
+                "aexpr" | "dfa:aexpr" | "dfa:available-expressions" => {
+                    if modules.dfa.is_some() {
+                        return Err("Only one DFA analysis can be specified.".into());
+                    }
+
+                    modules.dfa = Some(DFAPass::AvailableExpressions(
+                        AvailableExpressionsAnalysis::new(),
                     ));
                 }
 
