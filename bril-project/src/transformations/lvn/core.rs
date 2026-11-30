@@ -6,7 +6,7 @@ use crate::{
         types::{ConstantType, ConstantValue, ExtractConstant},
     },
     ir::{BasicBlock, ProgramCFG},
-    transformations::lvn::{Expression, LVNTable, ValueNumber},
+    transformations::lvn::{LVNExpression, LVNTable, ValueNumber},
 };
 
 pub struct LocalValueNumbering;
@@ -62,7 +62,6 @@ impl LocalValueNumbering {
             op,
             dest,
             args,
-            op_type,
             pos,
             ..
         } = instr
@@ -100,10 +99,9 @@ impl LocalValueNumbering {
         // Common subexpression elimination.
         Self::sort_expression_args(*op, &mut arg_vns);
 
-        let expression = Expression {
+        let expression = LVNExpression {
             op: *op,
             args: arg_vns,
-            op_type: op_type.clone(),
         };
 
         if let Some(existing_vn) = table.get_vn_from_expression(&expression) {
