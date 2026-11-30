@@ -1,12 +1,12 @@
-b1:
+BB0:
   in:  ∅
-  out: i: 8, result: 1
+  out: result: 1, i: 8
 header:
-  in:  cond: ?, i: ?, one: 1, result: ?, zero: 0
-  out: cond: ?, i: ?, one: 1, result: ?, zero: 0
+  in:  result: ?, i: ?, zero: 0, cond: ?, one: 1
+  out: result: ?, i: ?, zero: 0, cond: ?, one: 1
 body:
-  in:  cond: ?, i: ?, one: 1, result: ?, zero: 0
-  out: cond: ?, i: ?, one: 1, result: ?, zero: 0
+  in:  result: ?, i: ?, zero: 0, cond: ?, one: 1
+  out: result: ?, i: ?, zero: 0, cond: ?, one: 1
 end:
-  in:  cond: ?, i: ?, one: 1, result: ?, zero: 0
-  out: cond: ?, i: ?, one: 1, result: ?, zero: 0
+  in:  result: ?, i: ?, zero: 0, cond: ?, one: 1
+  out: result: ?, i: ?, zero: 0, cond: ?, one: 1
