@@ -5,7 +5,7 @@ use crate::{
     common::types::{ConstantValue, Expression},
 };
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Ord, PartialOrd)]
 pub enum ExpressionOperand {
     Variable(Variable),
     Constant(ConstantValue),
@@ -22,7 +22,18 @@ impl Display for ExpressionOperand {
 
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SymbolicExpression {
-    expr: Expression<ExpressionOperand>,
+    pub expr: Expression<ExpressionOperand>,
+}
+
+impl SymbolicExpression {
+    pub fn uses(&self, variable: &Variable) -> bool {
+        self.expr.args.iter().any(|operand| {
+            matches!(
+                operand,
+                ExpressionOperand::Variable(name) if name == variable
+            )
+        })
+    }
 }
 
 impl DataFlowElement for SymbolicExpression {}
