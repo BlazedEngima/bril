@@ -15,7 +15,6 @@ impl DataFlowDomain for LiveVariables {
 
 impl Display for LiveVariables {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.variables)?;
-        Ok(())
+        write!(f, "{}", self.variables)
     }
 }

@@ -5,6 +5,7 @@ use std::{
 
 use crate::analyses::core::DataFlowElement;
 
+#[repr(transparent)]
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 pub struct Variable {
     pub variable: String,
@@ -20,9 +21,7 @@ impl Borrow<str> for Variable {
 
 impl Display for Variable {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.variable)?;
-
-        Ok(())
+        write!(f, "{}", self.variable)
     }
 }
 

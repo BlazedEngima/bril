@@ -198,8 +198,7 @@ impl Display for FunctionCFG {
             }
         }
 
-        writeln!(f, "}}")?;
-        Ok(())
+        writeln!(f, "}}")
     }
 }
 
