@@ -3,7 +3,7 @@ use indexmap::IndexSet;
 
 use crate::{
     common::types::ConstantValue,
-    transformations::lvn::{Expression, ValueNumber},
+    transformations::lvn::{LVNExpression, ValueNumber},
 };
 
 #[derive(Debug)]
@@ -14,7 +14,7 @@ pub struct LVNTable {
     variable_numbers_map: HashMap<String, ValueNumber>,
 
     // Expression -> Value Number produced by that expression
-    expression_numbers_map: HashMap<Expression, ValueNumber>,
+    expression_numbers_map: HashMap<LVNExpression, ValueNumber>,
 
     // Constant -> Value Number
     constant_numbers_map: HashMap<ConstantValue, ValueNumber>,
@@ -118,11 +118,11 @@ impl LVNTable {
     }
 
     #[must_use]
-    pub fn get_vn_from_expression(&self, expression: &Expression) -> Option<ValueNumber> {
+    pub fn get_vn_from_expression(&self, expression: &LVNExpression) -> Option<ValueNumber> {
         self.expression_numbers_map.get(expression).copied()
     }
 
-    pub fn insert_expression(&mut self, expression: Expression, vn: impl Into<ValueNumber>) {
+    pub fn insert_expression(&mut self, expression: LVNExpression, vn: impl Into<ValueNumber>) {
         self.expression_numbers_map.insert(expression, vn.into());
     }
 
