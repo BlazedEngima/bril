@@ -9,6 +9,16 @@ pub struct Expression<T: Display> {
     pub args: Vec<T>,
 }
 
+impl<T: Display> Default for Expression<T> {
+    fn default() -> Self {
+        Self {
+            // Placeholder opcode
+            op: ValueOps::Add,
+            args: Vec::default(),
+        }
+    }
+}
+
 impl<T: Display> Display for Expression<T> {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         write!(f, "{}(", self.op)?;
