@@ -76,10 +76,10 @@ impl ConstantType {
     #[must_use]
     pub const fn ty(&self) -> Type {
         match self {
-            ConstantType::Int(_) => Type::Int,
-            ConstantType::Bool(_) => Type::Bool,
-            ConstantType::Float(_) => Type::Float,
-            ConstantType::Char(_) => Type::Char,
+            Self::Int(_) => Type::Int,
+            Self::Bool(_) => Type::Bool,
+            Self::Float(_) => Type::Float,
+            Self::Char(_) => Type::Char,
         }
     }
 }
