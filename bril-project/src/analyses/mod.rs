@@ -1,9 +1,11 @@
+mod available_expressions;
 mod constant_propagation;
 pub mod core;
 mod defined_variables;
 mod live_variables;
 mod reaching_definitions;
 
+pub use available_expressions::analysis::AvailableExpressionsAnalysis;
 pub use constant_propagation::analysis::ConstantPropagationAnalysis;
 pub use defined_variables::analysis::DefinedVariablesAnalysis;
 pub use live_variables::analysis::LiveVariablesAnalysis;
@@ -20,6 +22,7 @@ pub enum DFAPass {
     DefinedVariables(DefinedVariablesAnalysis),
     LiveVariables(LiveVariablesAnalysis),
     ConstantPropagation(ConstantPropagationAnalysis),
+    AvailableExpressions(AvailableExpressionsAnalysis),
 }
 
 impl DFAPass {
@@ -29,6 +32,7 @@ impl DFAPass {
             Self::DefinedVariables(analysis) => Self::execute(cfg, analysis),
             Self::LiveVariables(analysis) => Self::execute(cfg, analysis),
             Self::ConstantPropagation(analysis) => Self::execute(cfg, analysis),
+            Self::AvailableExpressions(analysis) => Self::execute(cfg, analysis),
         }
     }
 
