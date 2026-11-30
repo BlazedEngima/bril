@@ -25,7 +25,6 @@ impl DataFlowDomain for ConstantMap {
 
 impl Display for ConstantMap {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
-        write!(f, "{}", self.variables)?;
-        Ok(())
+        write!(f, "{}", self.variables)
     }
 }
